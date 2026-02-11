@@ -1,0 +1,17 @@
+{
+  "i18n": {
+    "unused": {
+      "locale": "en",
+      "messagesDir": "frontend/messages",
+      "srcDir": "frontend/src",
+      "ignoreDir": "",
+      "remove": false,
+      "interactive": false,
+      "allowedExts": [".js", ".ts", ".svelte"],
+      "excludeKeys": ["_comment", "$schema"],
+      "ignorePrefixes": ["_comment"],
+      "keyRegex": "\\bm(?:\\?\\.|\\.)\\s*([a-zA-Z_][a-zA-Z0-9_]*(?:\\s*\\.\\s*[a-zA-Z_][a-zA-Z0-9_]*)*)\\s*(?:\\(|\\?\\.\\s*\\()",
+      "stripComments": true
+    }
+  }
+}

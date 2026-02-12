@@ -1,0 +1,58 @@
+# This is an example .goreleaser.yml file with some sensible defaults.
+# Make sure to check the documentation at https://goreleaser.com
+
+# The lines below are called `modelines`. See `:help modeline`
+# Feel free to remove those if you don't want/need to use them.
+# yaml-language-server: $schema=https://goreleaser.com/static/schema-pro.json
+# vim: set ts=2 sw=2 tw=0 fo=cnqoj
+
+version: 2
+pro: true
+project_name: ofkm-tools
+
+env:
+  - PATH={{ .Env.HOME }}/.cargo/bin:{{ .Env.PATH }}
+
+before:
+  hooks:
+    # if you don't do these things before calling goreleaser, it might be a
+    # good idea to do them here:
+    - rustup default stable
+    - rustup target add x86_64-apple-darwin
+    - rustup target add aarch64-apple-darwin
+    - cargo fetch --locked
+
+builds:
+  - builder: rust
+    tool: "{{ .Env.HOME }}/.cargo/bin/cargo"
+    command: build
+    flags:
+      - --release
+    targets:
+      - x86_64-apple-darwin
+      - aarch64-apple-darwin
+
+archives:
+  - formats: [tar.gz]
+    # this name template makes the OS and Arch compatible with the results of `uname`.
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+
+homebrew_casks:
+  - name: ofkm-tools
+    binaries:
+      - ofkm-tools
+    repository:
+      owner: ofkm
+      name: homebrew-tap
+      branch: main
+    commit_msg_template: "chore(brew): update {{ .ProjectName }} to {{ .Tag }}"
+    homepage: "https://github.com/ofkm/ofkm-tools"
+    description: "OFKM developer utilities"
+
+changelog:
+  disable: true
